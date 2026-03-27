@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindHavenhub</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: linear-gradient(to right, #4CAF50, #2196F3);
+  color: white;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+p {
+  font-size: 16px;
+}
+
+button {
+  padding: 15px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.chat-btn { background: #ffffff; color: #333; }
+.relax-btn { background: #00e5ff; color: #000; }
+.community-btn { background: #ffeb3b; color: #000; }
+
+.chat-box {
+  display: none;
+  background: white;
+  color: black;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+input {
+  padding: 10px;
+  width: 70%;
+}
+
+.send-btn {
+  background: #4CAF50;
+  color: white;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>MindHavenhub</h1>
+  <p>Your Safe Space for Mental Peace 💚</p>
+
+  <button class="chat-btn" onclick="openChat()">💬 Start Chat</button>
+  <button class="relax-btn">🎧 Relax Now</button>
+  <button class="community-btn">🧑‍🤝‍🧑 Community</button>
+
+  <div class="chat-box" id="chatBox">
+    <p><b>AI:</b> Hi 👋 I’m here for you. How are you feeling today?</p>
+
+    <input type="text" id="userInput" placeholder="Type your message...">
+    <button class="send-btn" onclick="sendMessage()">Send</button>
+
+    <div id="messages"></div>
+  </div>
+</div>
+
+<script>
+function openChat() {
+  document.getElementById("chatBox").style.display = "block";
+}
+
+function sendMessage() {
+  let input = document.getElementById("userInput").value;
+  let messages = document.getElementById("messages");
+
+  if(input !== "") {
+    messages.innerHTML += "<p><b>You:</b> " + input + "</p>";
+
+    let reply = "";
+
+    if(input.toLowerCase().includes("sad")) {
+      reply = "I'm sorry you're feeling sad ❤️ You are not alone.";
+    } else if(input.toLowerCase().includes("stress")) {
+      reply = "Take a deep breath 🌿 Everything will be okay.";
+    } else if(input.toLowerCase().includes("lonely")) {
+      reply = "You are not alone 💚 I’m here with you.";
+    } else {
+      reply = "I'm here for you 💬 Tell me more.";
+    }
+
+    messages.innerHTML += "<p><b>AI:</b> " + reply + "</p>";
+    document.getElementById("userInput").value = "";
+  }
+}
+</script>
+
+</body>
+  </html>
